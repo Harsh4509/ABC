@@ -1,0 +1,719 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "accountManager",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IAccountManager"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "capPenalty",
+    "inputs": [
+      {
+        "name": "rawPenalty",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "freeBefore",
+        "type": "int256",
+        "internalType": "int256"
+      },
+      {
+        "name": "mmrOpenBefore",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "freeAfterCuts",
+        "type": "int256",
+        "internalType": "int256"
+      },
+      {
+        "name": "mmrOpenAfter",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "bmrOpenAfter",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "capped",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "classify",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "quotes",
+        "type": "tuple[]",
+        "internalType": "struct MarketQuote[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "mark",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "exec",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "fx",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "fillDelta",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "session",
+            "type": "uint8",
+            "internalType": "enum Session"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint8",
+        "internalType": "enum MarginState"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "initialize",
+    "inputs": [
+      {
+        "name": "owner_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "accountManager_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "positionManager_",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "marketRegistry_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "marketRegistry",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IMarketRegistry"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "operator",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "positionManager",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IPositionManager"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "renounceOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "riskAdmin",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "securityAdmin",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "setAccountManager",
+    "inputs": [
+      {
+        "name": "accountManager_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setMarketRegistry",
+    "inputs": [
+      {
+        "name": "marketRegistry_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setOperator",
+    "inputs": [
+      {
+        "name": "operator_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setPositionManager",
+    "inputs": [
+      {
+        "name": "positionManager_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setRiskAdmin",
+    "inputs": [
+      {
+        "name": "riskAdmin_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setSecurityAdmin",
+    "inputs": [
+      {
+        "name": "securityAdmin_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "state",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "quotes",
+        "type": "tuple[]",
+        "internalType": "struct MarketQuote[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "mark",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "exec",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "fx",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "fillDelta",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "session",
+            "type": "uint8",
+            "internalType": "enum Session"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "s",
+        "type": "tuple",
+        "internalType": "struct MarginSnapshot",
+        "components": [
+          {
+            "name": "equity",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "freeEquity",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "imr",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "mmrOpen",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "bmrOpen",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "reserve",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "closedGains",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "spendable",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "state",
+            "type": "uint8",
+            "internalType": "enum MarginState"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "withdrawable",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "quotes",
+        "type": "tuple[]",
+        "internalType": "struct MarketQuote[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "mark",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "exec",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "fx",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "fillDelta",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "session",
+            "type": "uint8",
+            "internalType": "enum Session"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "AccountManagerSet",
+    "inputs": [
+      {
+        "name": "accountManager",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Initialized",
+    "inputs": [
+      {
+        "name": "version",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "MarketRegistrySet",
+    "inputs": [
+      {
+        "name": "marketRegistry",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OperatorSet",
+    "inputs": [
+      {
+        "name": "operator",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PositionManagerSet",
+    "inputs": [
+      {
+        "name": "positionManager",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RiskAdminSet",
+    "inputs": [
+      {
+        "name": "riskAdmin",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SecurityAdminSet",
+    "inputs": [
+      {
+        "name": "securityAdmin",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "InactiveSubaccount",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidInitialization",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "MissingMark",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotInitializing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotOperator",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotOperatorOrRiskAdmin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotRiskAdmin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotSecurityAdmin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "OwnableInvalidOwner",
+    "inputs": [
+      {
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "OwnableUnauthorizedAccount",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RenounceDisabled",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedIntToUint",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "int256",
+        "internalType": "int256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedUintToInt",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnknownMarket",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnsortedBundle",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroFx",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ZeroRoleAddress",
+    "inputs": []
+  }
+]

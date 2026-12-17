@@ -1,0 +1,29 @@
+# Compiler files
+cache/
+out/
+cache-usdc/
+out-usdc/
+
+# Commonly ignored directories
+.logs/
+.ignore/
+
+# Broadcast logs stay local; deployments/<name>.json is the committed record
+/broadcast/
+
+# Docs
+docs/
+
+# Dotenv file
+.env
+.env.*
+!.env.example
+
+.direnv
+
+# Node (upgrade-safety validator)
+node_modules/
+
+# Deploy tooling
+reference-build-info/
+deployments/anvil.json

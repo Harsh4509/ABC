@@ -1,0 +1,11 @@
+{
+  "name": "ostium-smart-contracts-v3",
+  "private": true,
+  "description": "Node side of the Foundry toolchain: @openzeppelin/upgrades-core powers the upgrade-safety validation run by script/ via openzeppelin-foundry-upgrades.",
+  "devDependencies": {
+    "@openzeppelin/upgrades-core": "1.46.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.6"
+  }
+}

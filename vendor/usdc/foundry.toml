@@ -1,0 +1,37 @@
+# Standalone Foundry project that rebuilds Arbitrum One USDC byte for byte
+# (Circle FiatTokenProxy + FiatTokenV2_2). See PROVENANCE.md for sources and
+# the comparison against the on-chain code.
+#
+# Build from the repository root:
+#   forge build --root vendor/usdc
+#
+# This is its own project rather than a profile of the root foundry.toml because
+# forge resolves imports with the root remappings.txt first, and its
+# "@openzeppelin/contracts/" entry would shadow the two OpenZeppelin versions
+# vendored here. Artifacts still land in <repo>/out-usdc so deploy scripts can
+# load them with vm.getCode.
+[profile.default]
+src        = "contracts"
+test       = "contracts"
+script     = "contracts"
+libs       = []
+out        = "../../out-usdc"
+cache_path = "../../cache-usdc"
+auto_detect_remappings = false
+remappings = [
+    # The proxy was compiled against OpenZeppelin 3.1.0 (isContract via extcodehash),
+    # the implementation against 3.4.2 (isContract via extcodesize). The context
+    # prefix keeps both byte-exact: solc takes the longest matching context.
+    "contracts/:@openzeppelin/contracts/=lib/openzeppelin-contracts-3.4.2/contracts/",
+    "contracts/upgradeability/:@openzeppelin/contracts/=lib/openzeppelin-contracts-3.1.0/contracts/",
+]
+
+# Compiler settings from the verified on-chain builds (solc 0.6.12+commit.27d51765,
+# optimizer on, 10,000,000 runs, istanbul, ipfs metadata hash).
+solc           = "0.6.12"
+evm_version    = "istanbul"
+optimizer      = true
+optimizer_runs = 10_000_000
+via_ir         = false
+bytecode_hash  = "ipfs"
+cbor_metadata  = true

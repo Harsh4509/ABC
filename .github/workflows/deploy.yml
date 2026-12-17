@@ -1,0 +1,61 @@
+name: Deploy
+
+# main is what runs on sepolia (partners), stage what runs on sepolia-staging (internal). This
+# workflow holds no keys: it checks that a PR can be deployed. The deploy itself runs locally with
+# script/reconcile.sh. See script/README.md.
+
+permissions: {}
+
+on:
+  pull_request:
+    branches: [main, stage]
+
+env:
+  # public endpoint unless the repository has a private one
+  ARBITRUM_SEPOLIA_RPC_URL: ${{ secrets.ARBITRUM_SEPOLIA_RPC_URL || 'https://sepolia-rollup.arbitrum.io/rpc' }}
+
+jobs:
+  promotion-source:
+    name: Promotion source
+    if: github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only stage merges into main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          if [ "$HEAD_REF" != "stage" ]; then
+            echo "::error::main only takes promotions from stage, and this PR comes from $HEAD_REF. Merge it into stage first."
+            exit 1
+          fi
+
+  dry-run:
+    name: Dry run
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: recursive
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0 # matches flake.nix
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install upgrade-safety validator
+        run: npm ci
+
+      - name: Simulate the upgrade of the target deployment
+        env:
+          DEPLOYMENT: ${{ github.base_ref == 'main' && 'sepolia' || 'sepolia-staging' }}
+        run: script/reconcile.sh "$DEPLOYMENT"
+

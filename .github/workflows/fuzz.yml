@@ -1,0 +1,59 @@
+name: Fuzz
+
+# The PR gate (test.yml) fuzzes with the seed pinned in foundry.toml, so a commit always gets the
+# same result. This job explores new sequences: every night it runs the suite under the ci
+# profile's higher run counts with a fresh random seed. A failure here does not block anyone; the
+# job summary prints the seed so the failure reproduces locally with the command it shows.
+
+permissions: {}
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Fuzz seed to replay (hex or decimal); empty for a random one
+        required: false
+        default: ""
+
+jobs:
+  fuzz:
+    name: Random-seed fuzz
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0 # matches flake.nix
+
+      - name: Pick the seed
+        id: seed
+        env:
+          INPUT_SEED: ${{ inputs.seed }}
+        run: |
+          seed="${INPUT_SEED:-0x$(openssl rand -hex 32)}"
+          if ! [[ "$seed" =~ ^(0x[0-9a-fA-F]{1,64}|[0-9]{1,78})$ ]]; then
+            echo "::error::seed must be hex (0x...) or decimal"
+            exit 1
+          fi
+          echo "seed=$seed" >> "$GITHUB_OUTPUT"
+          {
+            echo "Fuzz seed: \`$seed\`"
+            echo
+            echo "Reproduce: \`FOUNDRY_PROFILE=ci forge test --fuzz-seed $seed\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run Forge tests
+        env:
+          FOUNDRY_PROFILE: ci
+          SEED: ${{ steps.seed.outputs.seed }}
+        run: forge test --fuzz-seed "$SEED" -vvv

@@ -1,0 +1,2283 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "BOOK_SCALE",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "accrualOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.Accrual",
+        "components": [
+          {
+            "name": "indexLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "indexShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "splitFactor",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "accrualsOf",
+    "inputs": [
+      {
+        "name": "marketIds",
+        "type": "uint16[]",
+        "internalType": "uint16[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "accruals",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.Accrual[]",
+        "components": [
+          {
+            "name": "indexLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "indexShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "splitFactor",
+            "type": "uint128",
+            "internalType": "uint128"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "adjustAccruals",
+    "inputs": [
+      {
+        "name": "adjustments",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.AccrualAdjustment[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "deltaLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "deltaShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "target",
+            "type": "uint8",
+            "internalType": "enum IMarketRegistry.AdjustmentTarget"
+          },
+          {
+            "name": "message",
+            "type": "string",
+            "internalType": "string"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "applyMark",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "mark",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.Mark",
+        "components": [
+          {
+            "name": "price",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "fx",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "timestamp",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "applied",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "bookValue",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "int256",
+        "internalType": "int256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "configOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.MarketConfig",
+        "components": [
+          {
+            "name": "imrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "mmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "bmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "liqPenaltyRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxCommission",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "stepSize",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "minSize",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "maxOINotionalLong",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxOINotionalShort",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "accrualCaps",
+            "type": "tuple",
+            "internalType": "struct IMarketRegistry.AccrualCaps",
+            "components": [
+              {
+                "name": "maxFundingRate",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxFundingMarkup",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxBorrowRate",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxRollPerUnit",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxDivPerUnit",
+                "type": "uint64",
+                "internalType": "uint64"
+              }
+            ]
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "internalType": "string"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "initialize",
+    "inputs": [
+      {
+        "name": "owner_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "isListed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "liqPenaltyOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "liqPenaltyRate",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "listMarket",
+    "inputs": [
+      {
+        "name": "config",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.MarketConfig",
+        "components": [
+          {
+            "name": "imrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "mmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "bmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "liqPenaltyRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxCommission",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "stepSize",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "minSize",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "maxOINotionalLong",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxOINotionalShort",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "accrualCaps",
+            "type": "tuple",
+            "internalType": "struct IMarketRegistry.AccrualCaps",
+            "components": [
+              {
+                "name": "maxFundingRate",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxFundingMarkup",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxBorrowRate",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxRollPerUnit",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxDivPerUnit",
+                "type": "uint64",
+                "internalType": "uint64"
+              }
+            ]
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "internalType": "string"
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "listedCount",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "lpEquity",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "marketCount",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "maxCommissionOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "maxCommission",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "nextMarketId",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "operator",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "pauseMarkets",
+    "inputs": [
+      {
+        "name": "marketIds",
+        "type": "uint16[]",
+        "internalType": "uint16[]"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "positionManager",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "pushBorrow",
+    "inputs": [
+      {
+        "name": "updates",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.BorrowUpdate[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "shortRate",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "usdPrice",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "pushDividend",
+    "inputs": [
+      {
+        "name": "updates",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.DividendUpdate[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "divPerUnitLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "divPerUnitShort",
+            "type": "int256",
+            "internalType": "int256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "pushFunding",
+    "inputs": [
+      {
+        "name": "updates",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.FundingUpdate[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "rate",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "markup",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "usdPrice",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "pushRoll",
+    "inputs": [
+      {
+        "name": "updates",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.RollUpdate[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "rollPerUnit",
+            "type": "int256",
+            "internalType": "int256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "pushSplit",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "ratio",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "renounceOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "riskAdmin",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "riskParamsFor",
+    "inputs": [
+      {
+        "name": "marketIds",
+        "type": "uint16[]",
+        "internalType": "uint16[]"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "params",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.RiskParams[]",
+        "components": [
+          {
+            "name": "imrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "mmrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "bmrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "riskParamsOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "imrFraction",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "mmrFraction",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "bmrFraction",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "securityAdmin",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "setAccrualCaps",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "caps",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.AccrualCaps",
+        "components": [
+          {
+            "name": "maxFundingRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxFundingMarkup",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxBorrowRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxRollPerUnit",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxDivPerUnit",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setLPEquity",
+    "inputs": [
+      {
+        "name": "lpEquity_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setLiqPenaltyRate",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "liqPenaltyRate",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setMaxCommission",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "maxCommission",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setOiCaps",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "maxOINotionalLong",
+        "type": "uint128",
+        "internalType": "uint128"
+      },
+      {
+        "name": "maxOINotionalShort",
+        "type": "uint128",
+        "internalType": "uint128"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setOperator",
+    "inputs": [
+      {
+        "name": "operator_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setPositionManager",
+    "inputs": [
+      {
+        "name": "positionManager_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setRiskAdmin",
+    "inputs": [
+      {
+        "name": "riskAdmin_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setRiskParams",
+    "inputs": [
+      {
+        "name": "updates",
+        "type": "tuple[]",
+        "internalType": "struct IMarketRegistry.RiskParamsUpdate[]",
+        "components": [
+          {
+            "name": "marketId",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "imrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "mmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "bmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setSecurityAdmin",
+    "inputs": [
+      {
+        "name": "securityAdmin_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setSizeRules",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "stepSize",
+        "type": "uint96",
+        "internalType": "uint96"
+      },
+      {
+        "name": "minSize",
+        "type": "uint96",
+        "internalType": "uint96"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setStatus",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "status",
+        "type": "uint8",
+        "internalType": "enum IMarketRegistry.MarketStatus"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "settleBook",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "delta",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.BookDelta",
+        "components": [
+          {
+            "name": "baseLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "baseShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "costBasis",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "accrualLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "accrualShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "livePositions",
+            "type": "int256",
+            "internalType": "int256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "sizeRulesOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "stepSize",
+        "type": "uint96",
+        "internalType": "uint96"
+      },
+      {
+        "name": "minSize",
+        "type": "uint96",
+        "internalType": "uint96"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "splitFactorOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint128",
+        "internalType": "uint128"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "stateOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.MarketState",
+        "components": [
+          {
+            "name": "accLong",
+            "type": "int128",
+            "internalType": "int128"
+          },
+          {
+            "name": "accShort",
+            "type": "int128",
+            "internalType": "int128"
+          },
+          {
+            "name": "splitFactor",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "openInterestLong",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "openInterestShort",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "status",
+            "type": "uint8",
+            "internalType": "enum IMarketRegistry.MarketStatus"
+          },
+          {
+            "name": "livePositions",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "markValue",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "markAt",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "fx",
+            "type": "uint192",
+            "internalType": "uint192"
+          },
+          {
+            "name": "unrealizedPnl",
+            "type": "int256",
+            "internalType": "int256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "statusOf",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint8",
+        "internalType": "enum IMarketRegistry.MarketStatus"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "updateBook",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "delta",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.BookDelta",
+        "components": [
+          {
+            "name": "baseLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "baseShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "costBasis",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "accrualLong",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "accrualShort",
+            "type": "int256",
+            "internalType": "int256"
+          },
+          {
+            "name": "livePositions",
+            "type": "int256",
+            "internalType": "int256"
+          }
+        ]
+      },
+      {
+        "name": "mark",
+        "type": "tuple",
+        "internalType": "struct IMarketRegistry.Mark",
+        "components": [
+          {
+            "name": "price",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "fx",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "timestamp",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "event",
+    "name": "AccrualAdjusted",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "target",
+        "type": "uint8",
+        "indexed": true,
+        "internalType": "enum IMarketRegistry.AdjustmentTarget"
+      },
+      {
+        "name": "deltaLong",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "deltaShort",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "message",
+        "type": "string",
+        "indexed": false,
+        "internalType": "string"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AccrualCapsSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "caps",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct IMarketRegistry.AccrualCaps",
+        "components": [
+          {
+            "name": "maxFundingRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxFundingMarkup",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxBorrowRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxRollPerUnit",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxDivPerUnit",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "BookValueUpdated",
+    "inputs": [
+      {
+        "name": "bookValue",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "BorrowPushed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "shortRate",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "usdPrice",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "deltaShort",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "DividendPushed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "divPerUnitLong",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "divPerUnitShort",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "deltaLong",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "deltaShort",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "FundingPushed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "rate",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "markup",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "usdPrice",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "deltaLong",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "deltaShort",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "Initialized",
+    "inputs": [
+      {
+        "name": "version",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LPEquitySet",
+    "inputs": [
+      {
+        "name": "lpEquity",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "LiqPenaltyRateSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "liqPenaltyRate",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "MarginRiskParamsSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "imrFraction",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "mmrFactor",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      },
+      {
+        "name": "bmrFactor",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "MarkApplied",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "price",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "fx",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "timestamp",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "MarketListed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "config",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct IMarketRegistry.MarketConfig",
+        "components": [
+          {
+            "name": "imrFraction",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "mmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "bmrFactor",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "liqPenaltyRate",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "maxCommission",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "stepSize",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "minSize",
+            "type": "uint96",
+            "internalType": "uint96"
+          },
+          {
+            "name": "maxOINotionalLong",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "maxOINotionalShort",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "accrualCaps",
+            "type": "tuple",
+            "internalType": "struct IMarketRegistry.AccrualCaps",
+            "components": [
+              {
+                "name": "maxFundingRate",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxFundingMarkup",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxBorrowRate",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxRollPerUnit",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "maxDivPerUnit",
+                "type": "uint64",
+                "internalType": "uint64"
+              }
+            ]
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "internalType": "string"
+          }
+        ]
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "MaxCommissionSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "maxCommission",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OiCapsSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "maxOINotionalLong",
+        "type": "uint128",
+        "indexed": false,
+        "internalType": "uint128"
+      },
+      {
+        "name": "maxOINotionalShort",
+        "type": "uint128",
+        "indexed": false,
+        "internalType": "uint128"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OperatorSet",
+    "inputs": [
+      {
+        "name": "operator",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PositionManagerSet",
+    "inputs": [
+      {
+        "name": "positionManager",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RiskAdminSet",
+    "inputs": [
+      {
+        "name": "riskAdmin",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RollPushed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "rollPerUnit",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "deltaLong",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      },
+      {
+        "name": "deltaShort",
+        "type": "int256",
+        "indexed": false,
+        "internalType": "int256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SecurityAdminSet",
+    "inputs": [
+      {
+        "name": "securityAdmin",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SizeRulesSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "stepSize",
+        "type": "uint96",
+        "indexed": false,
+        "internalType": "uint96"
+      },
+      {
+        "name": "minSize",
+        "type": "uint96",
+        "indexed": false,
+        "internalType": "uint96"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SplitPushed",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "ratio",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "newSplitFactor",
+        "type": "uint128",
+        "indexed": false,
+        "internalType": "uint128"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "StatusSet",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "indexed": true,
+        "internalType": "uint16"
+      },
+      {
+        "name": "oldStatus",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum IMarketRegistry.MarketStatus"
+      },
+      {
+        "name": "newStatus",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum IMarketRegistry.MarketStatus"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "error",
+    "name": "AccrualCapExceeded",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "CommissionAboveMmr",
+    "inputs": [
+      {
+        "name": "maxCommission",
+        "type": "uint64",
+        "internalType": "uint64"
+      },
+      {
+        "name": "mmrFraction",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "EmptyAdjustment",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "EmptyMarketName",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidDividend",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "InvalidInitialization",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidRiskParams",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidSizeRules",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "InvalidStatusTransition",
+    "inputs": [
+      {
+        "name": "from",
+        "type": "uint8",
+        "internalType": "enum IMarketRegistry.MarketStatus"
+      },
+      {
+        "name": "to",
+        "type": "uint8",
+        "internalType": "enum IMarketRegistry.MarketStatus"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "MarketDelisted",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "MarketHasPositions",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      },
+      {
+        "name": "positions",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "NegativeOpenInterest",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "NotInitializing",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotLPEquity",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotOperator",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotOperatorOrRiskAdmin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotPositionManager",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotRiskAdmin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotSecurityAdmin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "OpenInterestCapExceeded",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "OwnableInvalidOwner",
+    "inputs": [
+      {
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "OwnableUnauthorizedAccount",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ParamOutOfBounds",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PositiveBorrowRate",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "RenounceDisabled",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedIntDowncast",
+    "inputs": [
+      {
+        "name": "bits",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "value",
+        "type": "int256",
+        "internalType": "int256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedIntToUint",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "int256",
+        "internalType": "int256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedUintDowncast",
+    "inputs": [
+      {
+        "name": "bits",
+        "type": "uint8",
+        "internalType": "uint8"
+      },
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SafeCastOverflowedUintToInt",
+    "inputs": [
+      {
+        "name": "value",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "SettleAddsBase",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "UnknownMarket",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroFx",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ZeroPrice",
+    "inputs": [
+      {
+        "name": "marketId",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ]
+  },
+  {
+    "type": "error",
+    "name": "ZeroRatio",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroRoleAddress",
+    "inputs": []
+  }
+]

@@ -1,0 +1,93 @@
+[profile.default]
+src    = "src"
+out    = "out"
+libs   = ["lib"]
+test   = "test"
+script = "script"
+
+
+
+# --- Compiler ---
+solc        = "0.8.35"
+evm_version = "osaka"
+optimizer      = true
+optimizer_runs = 200
+via_ir         = false
+
+# --- Reproducible / verifiable builds ---
+bytecode_hash = "none"
+cbor_metadata = false
+
+# --- Testing / output ---
+verbosity      = 2
+gas_reports    = ["*"]
+fs_permissions = [{ access = "read", path = "./" }, { access = "read-write", path = "./deployments" }]
+
+[fuzz]
+runs             = 1_000
+max_test_rejects = 1_000_000
+# a pinned seed keeps fuzz and invariant runs reproducible; override with --fuzz-seed to explore
+seed             = "0x1337"
+
+[invariant]
+runs           = 256
+depth          = 128
+fail_on_revert = false
+
+# --- Deploy / upgrade scripts ---
+# openzeppelin-foundry-upgrades validates implementations against the upgrade-safety rules
+# (no constructors with state, no selfdestruct, storage layout vs the reference) by running
+# `npx @openzeppelin/upgrades-core` over the build info. That needs ffi + AST + build info,
+# which the default profile deliberately leaves off. Use: FOUNDRY_PROFILE=deploy forge script ...
+# The deployed bytecode goes through the IR pipeline, which is smaller but compiles several times
+# slower, so development stays on the legacy one. The deploy scripts and CI's deploy-check job run
+# the test suite on this build before anything ships.
+[profile.deploy]
+via_ir       = true
+ffi          = true
+ast          = true
+build_info   = true
+extra_output = ["storageLayout"]
+# The validator loads the build-info JSON (tens of MB) into EVM memory through vm.readFile, and
+# memory expansion is quadratic, so the default 2^30 gas limit is not enough for a full deploy.
+gas_limit    = "9223372036854775807"
+fs_permissions = [
+    { access = "read", path = "./" },
+    { access = "read-write", path = "./deployments" },
+    { access = "read-write", path = "./reference-build-info" },
+]
+
+[profile.ci]
+verbosity = 4
+fuzz      = { runs = 10_000 }
+invariant = { runs = 1_000, depth = 256 }
+
+[fmt]
+line_length           = 120
+tab_width             = 4
+bracket_spacing       = false
+int_types             = "long"
+quote_style           = "double"
+number_underscore     = "thousands"
+multiline_func_header = "attributes_first"
+sort_imports          = true
+
+# `forge lint --deny warnings` runs in CI. Rules excluded here fire on intended design across the
+# codebase; the security rules stay on, and each reviewed site carries a `forge-lint: disable-*`
+# comment so a new hit fails CI.
+[lint]
+exclude_lints = [
+    "reentrancy-events",      # every external call goes to protocol contracts or the collateral token
+    "calls-loop",             # same trusted callees, inside keeper batches
+    "require-revert-in-loop", # input checks inside loops; a bad item must revert the batch
+    "block-timestamp",        # deadlines and delays are meant to use the block time
+    "uninitialized-local",    # `uint256 i;` and zeroed accumulators are the house style
+]
+
+[rpc_endpoints]
+arbitrum         = "${ARBITRUM_RPC_URL}"
+arbitrum_sepolia = "${ARBITRUM_SEPOLIA_RPC_URL}"
+
+[etherscan]
+arbitrum         = { key = "${ETHERSCAN_API_KEY}", chain = 42161 }
+arbitrum_sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 421614 }

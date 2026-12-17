@@ -1,0 +1,82 @@
+name: CI
+
+permissions: {}
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: Foundry project
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0 # matches flake.nix
+
+      - name: Show Forge version
+        run: forge --version
+
+      - name: Run Forge fmt
+        run: forge fmt --check
+
+      - name: Run Forge build
+        run: forge build --sizes
+
+      - name: Run Forge lint
+        run: forge lint --deny warnings
+
+      - name: Check ABIs are up to date
+        run: |
+          ./script/export-abi.sh
+          if [ -n "$(git status --porcelain abi/)" ]; then
+            git status --porcelain abi/
+            echo "::error::abi/ is stale - run ./script/export-abi.sh and commit the result"
+            exit 1
+          fi
+
+      - name: Run Forge tests
+        run: forge test -vvv
+
+  deploy-check:
+    name: Deploy scripts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.9.0 # matches flake.nix
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install upgrade-safety validator
+        run: npm ci
+
+      - name: Build Circle USDC mock
+        run: forge build --root vendor/usdc
+
+      # the deploy profile compiles via IR, so this is also the suite's run on the shipped pipeline
+      - name: Validate implementations, run the deploy against a local chain and run the suite via IR
+        run: |
+          FOUNDRY_PROFILE=deploy forge clean
+          FOUNDRY_PROFILE=deploy forge test -vvv

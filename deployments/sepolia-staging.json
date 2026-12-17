@@ -1,0 +1,41 @@
+{
+  "admin": "0x2041f189Bfe07c42d36743272C82d91695756Ab1",
+  "chainId": 421614,
+  "collateralToken": "0x252c91AFFF34b76903D5Db38FBf804666a392AB8",
+  "collateralTokenIsMock": true,
+  "contracts": {
+    "AccountExecutor": {
+      "proxy": "0x129AC5673098F670c49Dd05c9416bf99D94aE149",
+      "proxyAdmin": "0xA397ba2082f6F09cee9808Cd0CfEfe9df680d2a1"
+    },
+    "AccountManager": {
+      "proxy": "0xb151AaB8829a219Bc9699818DE96244543393151",
+      "proxyAdmin": "0xe2db290aa140Ed8672B4b4903cf06543f07bbA16"
+    },
+    "LiquidationExecutor": {
+      "proxy": "0xD8D3e8f1D9a24C8Ba08e52Baf880333FF35AF0c5",
+      "proxyAdmin": "0x01a139CfEEb29370461733668bF1BE98c5E382E7"
+    },
+    "Margin": {
+      "proxy": "0x60F1a7910eCe41213bbf845E37a2a1fB24496223",
+      "proxyAdmin": "0x57898bE031D4aebaD363A9e9Ea3a34B27299029D"
+    },
+    "MarketRegistry": {
+      "proxy": "0xbC2998baCa66ad5e4Ef73d3B6474D05ebD2630ef",
+      "proxyAdmin": "0xC530c2271F707776022bFcBAfF28161742311040"
+    },
+    "PositionManager": {
+      "proxy": "0xf50F254749fCD25EE2DBA6D7A62b6eDcC6Cdad34",
+      "proxyAdmin": "0x4e1FF7152771F27e7D60cB7905483D88099fcDa0"
+    },
+    "TradeExecutor": {
+      "proxy": "0x159491FC3b5529A728642901568D6b3e3422b43C",
+      "proxyAdmin": "0x62B6736529a7321376503922025a238a94a0e1a1"
+    }
+  },
+  "deployedAt": 1794565636,
+  "deployer": "0x2041f189Bfe07c42d36743272C82d91695756Ab1",
+  "name": "sepolia-staging",
+  "note": "",
+  "startBlock": 328793764
+}
